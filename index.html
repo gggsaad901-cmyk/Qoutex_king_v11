@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Quotex King Pro - V11 ULTIMATE SNIPER ENGINE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050505;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh;padding:12px;padding-bottom:80px;font-size:13px}
+.container{max-width:640px;margin:0 auto}
+.header{text-align:center;margin-bottom:15px;padding-top:8px}
+.header h1{font-size:22px;font-weight:900;letter-spacing:1px}
+.header h1 .gold{color:#ffd700}
+.header h1 .pro{background:#ff3355;color:#fff;padding:2px 8px;border-radius:20px;font-size:10px;vertical-align:middle;margin-left:4px}
+.header .subtitle{color:#888;font-size:9px;margin-top:4px;letter-spacing:1px}
+.tabs{display:flex;gap:3px;margin-bottom:12px;background:#111;padding:3px;border-radius:10px;border:1px solid #333;overflow-x:auto;white-space:nowrap}
+.tab{padding:8px 10px;text-align:center;font-size:10px;font-weight:700;color:#666;border-radius:7px;cursor:pointer;transition:.2s;flex-shrink:0}
+.tab.active{background:#ffd700;color:#000}
+.panel{display:none;animation:fadeIn .3s}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section-title{color:#ffd700;font-size:11px;font-weight:700;margin:12px 0 8px;letter-spacing:1px;padding:8px;background:#0a0a0a;border-radius:8px;border:1px solid #222;display:flex;justify-content:space-between;align-items:center}
+.search-box{width:100%;padding:10px;background:#111;border:1px solid #333;border-radius:10px;color:#fff;font-size:12px;margin-bottom:10px}
+.search-box:focus{outline:none;border-color:#ffd700}
+.cat-tabs{display:flex;gap:4px;margin-bottom:10px;overflow-x:auto;padding-bottom:4px}
+.cat-tab{padding:6px 10px;background:#111;border:1px solid #333;border-radius:8px;color:#888;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.cat-tab.active{background:#ffd700;color:#000;border-color:#ffd700}
+.market-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:320px;overflow-y:auto;padding:2px}
+.market-item{background:#0a0a0a;border:1px solid #222;border-radius:8px;padding:8px;cursor:pointer;transition:.15s;position:relative}
+.market-item:active{transform:scale(.97)}
+.market-item.selected{border-color:#ffd700;background:#1a1500}
+.market-item .sym{font-size:11px;font-weight:700;color:#fff}
+.market-item .name{font-size:9px;color:#888;margin-top:2px}
+.market-item .status{position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%}
+.status-live{background:#00ff88;box-shadow:0 0 4px #00ff88}
+.status-sim{background:#ff8c00;box-shadow:0 0 4px #ff8c00}
+.fav-star{position:absolute;bottom:6px;right:6px;font-size:12px;color:#333;cursor:pointer}
+.fav-star.active{color:#ffd700}
+.btn{width:100%;padding:14px;border:none;border-radius:10px;font-size:13px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,#ffd700,#e6b800);color:#000;border:2px solid #fff}
+.btn-manual{background:linear-gradient(135deg,#0096ff,#0066cc);color:#fff;border:2px solid #0096ff;margin-top:10px}
+.btn-danger{background:#ff3355;color:#fff;border:2px solid #ff3355}
+.btn-success{background:#00ff88;color:#000;border:2px solid #00ff88}
+.scanner-status{display:flex;justify-content:space-between;align-items:center;padding:10px;background:#111;border:1px solid #333;border-radius:10px;margin-bottom:10px;font-size:11px}
+.scanner-dot{width:8px;height:8px;border-radius:50%;background:#666;margin-right:6px;display:inline-block}
+.scanner-dot.active{background:#00ff88;box-shadow:0 0 6px #00ff88;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.scanner-list{max-height:400px;overflow-y:auto}
+.scan-item{background:#0a0a0a;border:1px solid #222;border-radius:8px;padding:10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;font-size:11px}
+.scan-item .sig{font-weight:900;padding:3px 8px;border-radius:6px;font-size:10px}
+.sig-buy{background:rgba(0,255,136,.2);color:#00ff88;border:1px solid #00ff88}
+.sig-sell{background:rgba(255,51,85,.2);color:#ff3355;border:1px solid #ff3355}
+.sig-wait{background:rgba(255,215,0,.15);color:#ffd700;border:1px solid #ffd700}
+.sig-prelim{background:rgba(0,150,255,.15);color:#0096ff;border:1px solid #0096ff}
+.signal-card{background:#111;border:1px solid #333;border-radius:14px;padding:15px;margin-bottom:15px}
+.verdict{text-align:center;padding:15px;border-radius:10px;margin-bottom:12px}
+.verdict.buy{background:rgba(0,255,136,.1);border:2px solid #00ff88}
+.verdict.sell{background:rgba(255,51,85,.1);border:2px solid #ff3355}
+.verdict.wait{background:rgba(255,215,0,.1);border:2px solid #ffd700}
+.verdict .emoji{font-size:32px;margin-bottom:4px}
+.verdict .action{font-size:22px;font-weight:900;letter-spacing:1px}
+.verdict.buy .action{color:#00ff88}
+.verdict.sell .action{color:#ff3355}
+.verdict.wait .action{color:#ffd700}
+.verdict .sub{color:#888;font-size:10px;margin-top:4px;line-height:1.4}
+.conf-row{display:flex;justify-content:space-between;margin-bottom:5px;font-size:10px}
+.conf-row .label{color:#888}
+.conf-row .value{font-weight:700;color:#ffd700}
+.conf-bar{width:100%;height:5px;background:#222;border-radius:3px;overflow:hidden;margin-bottom:12px}
+.conf-fill{height:100%;background:linear-gradient(90deg,#ffd700,#ff8c00);border-radius:3px;transition:width .5s}
+.ind-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:12px}
+.ind{background:#0a0a0a;border:1px solid #222;border-radius:7px;padding:6px;text-align:center}
+.ind .il{color:#666;font-size:8px;margin-bottom:2px;text-transform:uppercase}
+.ind .iv{font-size:10px;font-weight:700}
+.iv.green{color:#00ff88}.iv.red{color:#ff3355}.iv.gold{color:#ffd700}.iv.purple{color:#b388ff}.iv.cyan{color:#00e5ff}
+.checklist{background:rgba(0,150,255,.08);border:1px solid #0096ff;border-radius:10px;padding:10px;margin-top:10px}
+.checklist .ct{color:#0096ff;font-weight:700;font-size:11px;margin-bottom:6px}
+.checklist ul{list-style:none;padding:0}
+.checklist li{color:#ccc;font-size:10px;margin-bottom:4px;padding-left:16px;position:relative}
+.checklist li::before{content:"✓";color:#0096ff;font-weight:bold;position:absolute;left:0}
+.checklist li.no::before{content:"✗";color:#ff3355}
+.mtf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:12px}
+.mtf-item{background:#0a0a0a;border:1px solid #222;border-radius:6px;padding:5px;text-align:center;font-size:9px}
+.mtf-item .tf{color:#888;margin-bottom:2px}
+.mtf-item .dir{font-weight:700;font-size:10px}
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stat-box{background:#111;border:1px solid #333;border-radius:10px;padding:12px;text-align:center}
+.stat-box .sl{color:#888;font-size:9px;letter-spacing:1px;margin-bottom:4px;text-transform:uppercase}
+.stat-box .sv{font-size:18px;font-weight:900;color:#fff}
+.sv.gold{color:#ffd700}.sv.green{color:#00ff88}.sv.red{color:#ff3355}.sv.cyan{color:#00e5ff}
+.history-list{max-height:280px;overflow-y:auto}
+.history-item{display:flex;justify-content:space-between;align-items:center;padding:8px;background:#0a0a0a;border-radius:7px;margin-bottom:5px;font-size:10px;border-left:3px solid #333}
+.history-item.buy{border-left-color:#00ff88}
+.history-item.sell{border-left-color:#ff3355}
+.history-item .pair{color:#fff;font-weight:600}
+.history-item .time{color:#666}
+.session-bar{display:flex;gap:4px;margin-bottom:10px}
+.session{flex:1;padding:6px;background:#111;border:1px solid #222;border-radius:6px;text-align:center;font-size:9px;color:#666}
+.session.active{background:#ffd700;color:#000;border-color:#ffd700;font-weight:700}
+.data-badge{text-align:center;margin-bottom:10px;font-size:10px;font-weight:600;padding:7px;background:#111;border-radius:7px;border:1px solid #333}
+.data-badge.live{color:#00ff88;border-color:#00ff88}
+.data-badge.sim{color:#ff8c00;border-color:#ff8c00}
+.alert-flash{animation:flash .8s infinite}
+@keyframes flash{0%,100%{box-shadow:0 0 15px rgba(255,215,0,.3)}50%{box-shadow:0 0 30px rgba(255,215,0,.7)}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#ffd700;color:#000;padding:10px 18px;border-radius:20px;font-size:11px;font-weight:700;z-index:1000;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.empty{text-align:center;color:#666;padding:20px;font-size:11px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>👑 QUOTEX <span class="gold">KING</span> <span class="pro">V11 ULTIMATE</span></h1>
+    <div class="subtitle">Deterministic Multi-Market Sniper Engine | No AI/LLM | Pure Math</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="scanner">🔍 SCANNER</div>
+    <div class="tab" data-tab="manual">🎯 MANUAL</div>
+    <div class="tab" data-tab="signal">📊 SIGNAL</div>
+    <div class="tab" data-tab="analytics">📈 ANALYTICS</div>
+  </div>
+
+  <!-- SCANNER PANEL -->
+  <div id="scannerPanel" class="panel active">
+    <div class="section-title">
+      <span>⚡ AUTO BACKGROUND SCANNER</span>
+      <span id="scannerCounter" style="color:#00ff88">0 confirmed</span>
+    </div>
+    <div class="scanner-status">
+      <div><span class="scanner-dot" id="scannerDot"></span><span id="scannerStatus">Stopped</span></div>
+      <div style="color:#666">Last: <span id="lastScanTime">--</span></div>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:10px">
+      <button class="btn btn-success" id="startScannerBtn" style="flex:1">▶ START SCANNER</button>
+      <button class="btn btn-danger" id="stopScannerBtn" style="flex:1" disabled>⏹ STOP</button>
+    </div>
+    <div class="section-title">📡 LIVE SCAN RESULTS</div>
+    <div class="scanner-list" id="scannerList">
+      <div class="empty">Scanner is stopped. Press START to begin background analysis.</div>
+    </div>
+  </div>
+
+  <!-- MANUAL PANEL -->
+  <div id="manualPanel" class="panel">
+    <div class="section-title">🎯 MANUAL SIGNAL GENERATOR</div>
+    
+    <div style="margin-bottom:10px">
+      <label style="color:#ffd700;font-size:10px;font-weight:700;letter-spacing:1px;display:block;margin-bottom:5px">SELECT MARKET</label>
+      <input type="text" class="search-box" id="marketSearch" placeholder="🔍 Search symbol or name...">
+      <div class="cat-tabs" id="catTabs">
+        <div class="cat-tab active" data-cat="favorites">⭐ FAV</div>
+        <div class="cat-tab" data-cat="crypto">🟢 CRYPTO</div>
+        <div class="cat-tab" data-cat="forex">💱 FOREX</div>
+        <div class="cat-tab" data-cat="metals">🥇 METALS</div>
+        <div class="cat-tab" data-cat="indices">📊 INDICES</div>
+        <div class="cat-tab" data-cat="otc">🔶 OTC</div>
+      </div>
+      <div class="market-list" id="marketList"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      <div>
+        <label style="color:#ffd700;font-size:10px;font-weight:700;display:block;margin-bottom:4px">TIMEFRAME</label>
+        <select id="tfSelect" style="width:100%;padding:10px;background:#111;border:1px solid #333;border-radius:8px;color:#fff;font-size:12px">
+          <option value="1m">1 Minute</option>
+          <option value="3m">3 Minutes</option>
+          <option value="5m" selected>5 Minutes</option>
+          <option value="15m">15 Minutes</option>
+          <option value="30m">30 Minutes</option>
+          <option value="1h">1 Hour</option>
+          <option value="4h">4 Hours</option>
+        </select>
+      </div>
+      <div>
+        <label style="color:#ffd700;font-size:10px;font-weight:700;display:block;margin-bottom:4px">DATA STATUS</label>
+        <div class="data-badge sim" id="manualDataBadge" style="margin:0;padding:10px">Select a market</div>
+      </div>
+    </div>
+
+    <button class="btn btn-manual" id="manualGenerateBtn">⚡ GENERATE MANUAL SIGNAL</button>
+  </div>
+
+  <!-- SIGNAL PANEL -->
+  <div id="signalPanel" class="panel">
+    <div id="noSignalMsg" class="empty" style="padding:40px">Generate a signal from SCANNER or MANUAL tab to see analysis.</div>
+    <div class="signal-card" id="signalCard" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div>
+          <div style="font-size:14px;font-weight:900;color:#ffd700" id="sigSymbol">--</div>
+          <div style="font-size:10px;color:#888" id="sigMeta">--</div>
+        </div>
+        <div class="data-badge" id="sigDataBadge" style="margin:0;padding:5px 10px;font-size:9px">--</div>
+      </div>
+
+      <div class="verdict" id="verdictBox">
+        <div class="emoji" id="verdictEmoji">⏳</div>
+        <div class="action" id="verdictAction">WAIT</div>
+        <div class="sub" id="verdictSub">Analyzing...</div>
+      </div>
+
+      <div class="conf-row">
+        <span class="label">Calibrated Confidence</span>
+        <span class="value" id="confidenceText">0%</span>
+      </div>
+      <div class="conf-bar"><div class="conf-fill" id="confidenceFill" style="width:0%"></div></div>
+
+      <div class="section-title" style="margin:10px 0 6px;font-size:10px">📊 MULTI-TIMEFRAME ALIGNMENT</div>
+      <div class="mtf-grid" id="mtfGrid"></div>
+
+      <div class="section-title" style="margin:10px 0 6px;font-size:10px">🔬 INDICATORS</div>
+      <div class="ind-grid" id="indicatorsGrid"></div>
+
+      <div class="checklist" id="checklistBox" style="display:none">
+        <div class="ct">✓ CONFIRMATION CHECKLIST</div>
+        <ul id="checklistItems"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANALYTICS PANEL -->
+  <div id="analyticsPanel" class="panel">
+    <div class="section-title">📊 SESSION & MARKET CONDITIONS</div>
+    <div class="session-bar" id="sessionBar">
+      <div class="session" data-session="asia">🌏 ASIA</div>
+      <div class="session" data-session="london">🇬🇧 LONDON</div>
+      <div class="session" data-session="ny">🇺🇸 NEW YORK</div>
+      <div class="session" data-session="close">🌙 CLOSED</div>
+    </div>
+
+    <div class="section-title">📈 PERFORMANCE ANALYTICS</div>
+    <div class="analytics-grid">
+      <div class="stat-box"><div class="sl">Total Signals</div><div class="sv" id="perfTotal">0</div></div>
+      <div class="stat-box"><div class="sl">Backtest Win Rate</div><div class="sv gold" id="perfWin">0%</div></div>
+      <div class="stat-box"><div class="sl">Sample Size</div><div class="sv cyan" id="perfSample">0</div></div>
+      <div class="stat-box"><div class="sl">Max Drawdown</div><div class="sv red" id="perfDD">0%</div></div>
+    </div>
+    <div style="color:#666;font-size:9px;text-align:center;margin-bottom:12px;line-height:1.4">
+      *Win rate via deterministic walk-forward validation on historical candles.
+    </div>
+
+    <div class="section-title">📜 SIGNAL HISTORY</div>
+    <div class="history-list" id="historyList"><div class="empty">No signals yet.</div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// QUOTEX KING PRO V11 ULTIMATE SNIPER ENGINE
+// All Markets Active - Live + Simulated
+// ============================================================
+
+// --- MARKET CATALOGUE ---
+const MARKETS = {
+  crypto: [
+    {sym:'BTCUSDT',name:'Bitcoin',provider:'binance',status:'live'},
+    {sym:'ETHUSDT',name:'Ethereum',provider:'binance',status:'live'},
+    {sym:'BNBUSDT',name:'BNB',provider:'binance',status:'live'},
+    {sym:'SOLUSDT',name:'Solana',provider:'binance',status:'live'},
+    {sym:'XRPUSDT',name:'Ripple',provider:'binance',status:'live'},
+    {sym:'ADAUSDT',name:'Cardano',provider:'binance',status:'live'},
+    {sym:'DOGEUSDT',name:'Dogecoin',provider:'binance',status:'live'},
+    {sym:'AVAXUSDT',name:'Avalanche',provider:'binance',status:'live'},
+    {sym:'LINKUSDT',name:'Chainlink',provider:'binance',status:'live'},
+    {sym:'DOTUSDT',name:'Polkadot',provider:'binance',status:'live'},
+    {sym:'LTCUSDT',name:'Litecoin',provider:'binance',status:'live'},
+    {sym:'TRXUSDT',name:'TRON',provider:'binance',status:'live'},
+    {sym:'BCHUSDT',name:'Bitcoin Cash',provider:'binance',status:'live'},
+    {sym:'MATICUSDT',name:'Polygon',provider:'binance',status:'live'},
+    {sym:'UNIUSDT',name:'Uniswap',provider:'binance',status:'live'}
+  ],
+  forex: [
+    {sym:'EURUSD',name:'Euro / US Dollar',provider:'sim',status:'sim'},
+    {sym:'GBPUSD',name:'Pound / US Dollar',provider:'sim',status:'sim'},
+    {sym:'USDJPY',name:'US Dollar / Yen',provider:'sim',status:'sim'},
+    {sym:'USDCHF',name:'US Dollar / Franc',provider:'sim',status:'sim'},
+    {sym:'USDCAD',name:'US Dollar / CAD',provider:'sim',status:'sim'},
+    {sym:'AUDUSD',name:'AUD / US Dollar',provider:'sim',status:'sim'},
+    {sym:'NZDUSD',name:'NZD / US Dollar',provider:'sim',status:'sim'},
+    {sym:'EURGBP',name:'Euro / Pound',provider:'sim',status:'sim'},
+    {sym:'EURJPY',name:'Euro / Yen',provider:'sim',status:'sim'},
+    {sym:'GBPJPY',name:'Pound / Yen',provider:'sim',status:'sim'},
+    {sym:'EURCHF',name:'Euro / Franc',provider:'sim',status:'sim'},
+    {sym:'EUR AUD',name:'Euro / AUD',provider:'sim',status:'sim'},
+    {sym:'GBPCHF',name:'Pound / Franc',provider:'sim',status:'sim'},
+    {sym:'AUDJPY',name:'AUD / Yen',provider:'sim',status:'sim'},
+    {sym:'CADJPY',name:'CAD / Yen',provider:'sim',status:'sim'},
+    {sym:'NZDJPY',name:'NZD / Yen',provider:'sim',status:'sim'},
+    {sym:'AUDCAD',name:'AUD / CAD',provider:'sim',status:'sim'},
+    {sym:'EURCAD',name:'Euro / CAD',provider:'sim',status:'sim'},
+    {sym:'GBPCAD',name:'Pound / CAD',provider:'sim',status:'sim'},
+    {sym:'CHFJPY',name:'Franc / Yen',provider:'sim',status:'sim'}
+  ],
+  metals: [
+    {sym:'XAUUSD',name:'Gold',provider:'sim',status:'sim'},
+    {sym:'XAGUSD',name:'Silver',provider:'sim',status:'sim'}
+  ],
+  indices: [
+    {sym:'SPX500',name:'S&P 500',provider:'sim',status:'sim'},
+    {sym:'NAS100',name:'NASDAQ 100',provider:'sim',status:'sim'},
+    {sym:'DJ30',name:'Dow Jones',provider:'sim',status:'sim'},
+    {sym:'FTSE100',name:'FTSE 100',provider:'sim',status:'sim'},
+    {sym:'DAX40',name:'DAX 40',provider:'sim',status:'sim'},
+    {sym:'NIKKEI',name:'Nikkei 225',provider:'sim',status:'sim'}
+  ],
+  otc: [
+    {sym:'EURUSD_OTC',name:'EUR/USD OTC',provider:'sim',status:'sim'},
+    {sym:'GBPUSD_OTC',name:'GBP/USD OTC',provider:'sim',status:'sim'},
+    {sym:'USDJPY_OTC',name:'USD/JPY OTC',provider:'sim',status:'sim'},
+    {sym:'AUDUSD_OTC',name:'AUD/USD OTC',provider:'sim',status:'sim'},
+    {sym:'USDCAD_OTC',name:'USD/CAD OTC',provider:'sim',status:'sim'},
+    {sym:'USDCHF_OTC',name:'USD/CHF OTC',provider:'sim',status:'sim'},
+    {sym:'NZDUSD_OTC',name:'NZD/USD OTC',provider:'sim',status:'sim'},
+    {sym:'EURJPY_OTC',name:'EUR/JPY OTC',provider:'sim',status:'sim'},
+    {sym:'GBPJPY_OTC',name:'GBP/JPY OTC',provider:'sim',status:'sim'},
+    {sym:'EURGBP_OTC',name:'EUR/GBP OTC',provider:'sim',status:'sim'},
+    {sym:'AUDCAD_OTC',name:'AUD/CAD OTC',provider:'sim',status:'sim'},
+    {sym:'EURUSD_OTC2',name:'EUR/USD OTC 2',provider:'sim',status:'sim'},
+    {sym:'GBPUSD_OTC2',name:'GBP/USD OTC 2',provider:'sim',status:'sim'},
+    {sym:'USDJPY_OTC2',name:'USD/JPY OTC 2',provider:'sim',status:'sim'},
+    {sym:'BTCUSD_OTC',name:'BTC/USD OTC',provider:'sim',status:'sim'},
+    {sym:'ETHUSD_OTC',name:'ETH/USD OTC',provider:'sim',status:'sim'},
+    {sym:'XAUUSD_OTC',name:'Gold OTC',provider:'sim',status:'sim'},
+    {sym:'XAGUSD_OTC',name:'Silver OTC',provider:'sim',status:'sim'},
+    {sym:'USDPKR_OTC',name:'USD/PKR OTC',provider:'sim',status:'sim'},
+    {sym:'USDINR_OTC',name:'USD/INR OTC',provider:'sim',status:'sim'},
+    {sym:'USDBDT_OTC',name:'USD/BDT OTC',provider:'sim',status:'sim'},
+    {sym:'USDNGN_OTC',name:'USD/NGN OTC',provider:'sim',status:'sim'}
+  ]
+};
+
+// --- STATE ---
+let state = {
+  selectedMarket: null,
+  selectedTF: '5m',
+  favorites: JSON.parse(localStorage.getItem('v11_favs') || '[]'),
+  history: JSON.parse(localStorage.getItem('v11_history') || '[]'),
+  scannerRunning: false,
+  scannerInterval: null,
+  scannerResults: {},
+  scanCount: 0,
+  confirmedCount: 0,
+  candleCache: {},
+  cooldowns: {},
+  currentCategory: 'favorites'
+};
+
+const COOLDOWN_MS = 15000;
+
+// --- DATA PROVIDER ADAPTERS ---
+const Providers = {
+  binance: {
+    name: 'Binance Live',
+    async fetch(sym, tf, limit=100) {
+      const url = `https://api.binance.com/api/v3/klines?symbol=${sym}&interval=${tf}&limit=${limit}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Binance API error ' + res.status);
+      const data = await res.json();
+      return data.map(d => ({
+        t: d[0], o: +d[1], h: +d[2], l: +d[3], c: +d[4], v: +d[5]
+      }));
+    }
+  },
+  sim: {
+    name: 'Simulated Data',
+    async fetch(sym, tf, limit=100) {
+      // Deterministic simulated data based on symbol and time
+      const seed = sym.split('').reduce((a,b)=>a+b.charCodeAt(0),0) + Math.floor(Date.now() / 60000);
+      const candles = [];
+      let basePrice = sym.includes('XAU') ? 2000 : (sym.includes('XAG') ? 25 : (sym.includes('JPY') ? 150 : (sym.includes('BTC') ? 45000 : 1.1)));
+      let price = basePrice;
+      
+      for (let i = 0; i < limit; i++) {
+        const pseudoRandom = Math.sin(seed + i * 0.1) * 0.5 + 0.5;
+        const volatility = basePrice * 0.002;
+        const change = (pseudoRandom - 0.5) * volatility;
+        const o = price;
+        const c = price + change;
+        const h = Math.max(o, c) + Math.abs(change) * 0.3;
+        const l = Math.min(o, c) - Math.abs(change) * 0.3;
+        const v = 1000 + pseudoRandom * 500;
+        candles.push({ t: Date.now() - (limit - i) * 60000, o, h, l, c, v });
+        price = c;
+      }
+      return candles;
+    }
+  }
+};
+
+async function fetchCandles(market, tf) {
+  const cacheKey = market.sym + '_' + tf;
+  const cached = state.candleCache[cacheKey];
+  const now = Date.now();
+  if (cached && (now - cached.ts) < 30000) return cached.data;
+  
+  const provider = Providers[market.provider];
+  if (!provider) throw new Error('UNKNOWN_PROVIDER');
+  
+  const data = await provider.fetch(market.sym, tf);
+  state.candleCache[cacheKey] = { data, ts: now };
+  return data;
+}
+
+// --- ADVANCED INDICATORS ---
+function calcEMA(prices, period) {
+  if (prices.length < period) return prices[prices.length-1];
+  const k = 2 / (period + 1);
+  let ema = prices.slice(0, period).reduce((a,b)=>a+b,0) / period;
+  for (let i = period; i < prices.length; i++) ema = prices[i] * k + ema * (1 - k);
+  return ema;
+}
+
+function calcRSI(prices, period=14) {
+  if (prices.length < period + 1) return 50;
+  let gains = 0, losses = 0;
+  for (let i = 1; i <= period; i++) {
+    const diff = prices[i] - prices[i-1];
+    if (diff >= 0) gains += diff; else losses -= diff;
+  }
+  let avgGain = gains / period, avgLoss = losses / period;
+  for (let i = period + 1; i < prices.length; i++) {
+    const diff = prices[i] - prices[i-1];
+    const gain = diff > 0 ? diff : 0;
+    const loss = diff < 0 ? -diff : 0;
+    avgGain = (avgGain * (period - 1) + gain) / period;
+    avgLoss = (avgLoss * (period - 1) + loss) / period;
+  }
+  if (avgLoss === 0) return 100;
+  const rs = avgGain / avgLoss;
+  return 100 - (100 / (1 + rs));
+}
+
+function calcATR(candles, period=14) {
+  if (candles.length < period + 1) return 0;
+  let trs = [];
+  for (let i = 1; i < candles.length; i++) {
+    const tr = Math.max(
+      candles[i].h - candles[i].l,
+      Math.abs(candles[i].h - candles[i-1].c),
+      Math.abs(candles[i].l - candles[i-1].c)
+    );
+    trs.push(tr);
+  }
+  let atr = trs.slice(0, period).reduce((a,b)=>a+b,0) / period;
+  for (let i = period; i < trs.length; i++) {
+    atr = (atr * (period - 1) + trs[i]) / period;
+  }
+  return atr;
+}
+
+function calcADX(candles, period=14) {
+  if (candles.length < period * 2) return 0;
+  let trs = [], dmPlus = [], dmMinus = [];
+  for (let i = 1; i < candles.length; i++) {
+    const up = candles[i].h - candles[i-1].h;
+    const down = candles[i-1].l - candles[i].l;
+    const tr = Math.max(candles[i].h - candles[i].l, Math.abs(candles[i].h - candles[i-1].c), Math.abs(candles[i].l - candles[i-1].c));
+    trs.push(tr);
+    dmPlus.push(up > down && up > 0 ? up : 0);
+    dmMinus.push(down > up && down > 0 ? down : 0);
+  }
+  let atr = trs.slice(0, period).reduce((a,b)=>a+b,0) / period;
+  let plusDM = dmPlus.slice(0, period).reduce((a,b)=>a+b,0) / period;
+  let minusDM = dmMinus.slice(0, period).reduce((a,b)=>a+b,0) / period;
+  let dxSum = 0, dxCount = 0;
+  for (let i = period; i < trs.length; i++) {
+    atr = (atr * (period - 1) + trs[i]) / period;
+    plusDM = (plusDM * (period - 1) + dmPlus[i]) / period;
+    minusDM = (minusDM * (period - 1) + dmMinus[i]) / period;
+    const diPlus = atr === 0 ? 0 : (plusDM / atr) * 100;
+    const diMinus = atr === 0 ? 0 : (minusDM / atr) * 100;
+    const sum = diPlus + diMinus;
+    if (sum > 0) {
+      dxSum += (Math.abs(diPlus - diMinus) / sum) * 100;
+      dxCount++;
+    }
+  }
+  return dxCount > 0 ? dxSum / dxCount : 0;
+}
+
+function calcStochastic(candles, period=14) {
+  const slice = candles.slice(-period);
+  const low = Math.min(...slice.map(c=>c.l));
+  const high = Math.max(...slice.map(c=>c.h));
+  const last = slice[slice.length-1].c;
+  if (high === low) return 50;
+  return ((last - low) / (high - low)) * 100;
+}
+
+function calcMACD(prices) {
+  const ema12 = calcEMA(prices, 12);
+  const ema26 = calcEMA(prices, 26);
+  return ema12 - ema26;
+}
+
+function calcBB(prices, period=20) {
+  const slice = prices.slice(-period);
+  const mean = slice.reduce((a,b)=>a+b,0) / period;
+  const variance = slice.reduce((a,b)=>a + Math.pow(b-mean,2), 0) / period;
+  const std = Math.sqrt(variance);
+  return { upper: mean + 2*std, middle: mean, lower: mean - 2*std };
+}
+
+function detectPattern(candles) {
+  const last = candles[candles.length-1];
+  const prev = candles[candles.length-2];
+  const body = Math.abs(last.c - last.o);
+  const range = last.h - last.l;
+  if (range === 0) return 'Doji';
+  const lowerWick = Math.min(last.c, last.o) - last.l;
+  const upperWick = last.h - Math.max(last.c, last.o);
+  if (lowerWick > body * 2 && upperWick < body * 0.3) return 'Hammer';
+  if (upperWick > body * 2 && lowerWick < body * 0.3) return 'ShootingStar';
+  if (prev.c < prev.o && last.c > last.o && last.c > prev.o && last.o < prev.c) return 'BullishEngulfing';
+  if (prev.c > prev.o && last.c < last.o && last.c < prev.o && last.o > prev.c) return 'BearishEngulfing';
+  if (last.c > last.o && body > range * 0.7) return 'StrongBull';
+  if (last.c < last.o && body > range * 0.7) return 'StrongBear';
+  return 'Neutral';
+}
+
+function findSR(candles, period=20) {
+  const slice = candles.slice(-period);
+  return {
+    support: Math.min(...slice.map(c=>c.l)),
+    resistance: Math.max(...slice.map(c=>c.h))
+  };
+}
+
+function detectStructure(candles) {
+  if (candles.length < 20) return 'Unknown';
+  const recent = candles.slice(-20);
+  let hh = 0, ll = 0;
+  for (let i = 5; i < recent.length; i++) {
+    if (recent[i].h > recent[i-5].h) hh++;
+    if (recent[i].l < recent[i-5].l) ll++;
+  }
+  if (hh > ll + 3) return 'Bullish';
+  if (ll > hh + 3) return 'Bearish';
+  return 'Ranging';
+}
+
+function getCurrentSession() {
+  const hour = new Date().getUTCHours();
+  if (hour >= 0 && hour < 7) return 'asia';
+  if (hour >= 7 && hour < 13) return 'london';
+  if (hour >= 13 && hour < 21) return 'ny';
+  return 'close';
+}
+
+function analyzeMarket(candles, market, tf) {
+  const closes = candles.map(c=>c.c);
+  const last = candles[candles.length-1];
+  
+  const rsi = calcRSI(closes);
+  const stoch = calcStochastic(candles);
+  const adx = calcADX(candles);
+  const atr = calcATR(candles);
+  const macd = calcMACD(closes);
+  const bb = calcBB(closes);
+  const ema9 = calcEMA(closes, 9);
+  const ema20 = calcEMA(closes, 20);
+  const ema50 = calcEMA(closes, 50);
+  const pattern = detectPattern(candles);
+  const sr = findSR(candles);
+  const structure = detectStructure(candles);
+  
+  let buyScore = 0, sellScore = 0;
+  const reasons = [];
+  const checklist = [];
+  
+  if (last.c > ema9 && ema9 > ema20 && ema20 > ema50) {
+    buyScore += 20; reasons.push('Strong Uptrend');
+    checklist.push({t:'EMA 9>20>50 alignment', ok:true});
+  } else if (last.c < ema9 && ema9 < ema20 && ema20 < ema50) {
+    sellScore += 20; reasons.push('Strong Downtrend');
+    checklist.push({t:'EMA 9<20<50 alignment', ok:true});
+  } else {
+    checklist.push({t:'EMA alignment', ok:false});
+  }
+  
+  if (rsi < 35 && stoch < 25) {
+    buyScore += 20; reasons.push('Deep Oversold');
+    checklist.push({t:'RSI<35 + Stoch<25', ok:true});
+  } else if (rsi > 65 && stoch > 75) {
+    sellScore += 20; reasons.push('Deep Overbought');
+    checklist.push({t:'RSI>65 + Stoch>75', ok:true});
+  } else {
+    checklist.push({t:'Momentum extremes', ok:false});
+  }
+  
+  if (adx > 25) {
+    if (macd > 0) buyScore += 15; else sellScore += 15;
+    checklist.push({t:'ADX>25 (strong trend)', ok:true});
+  } else {
+    checklist.push({t:'ADX>25 (strong trend)', ok:false});
+  }
+  
+  if (last.c <= bb.lower * 1.005) {
+    buyScore += 15; reasons.push('At Lower BB');
+    checklist.push({t:'Price at Lower Bollinger', ok:true});
+  } else if (last.c >= bb.upper * 0.995) {
+    sellScore += 15; reasons.push('At Upper BB');
+    checklist.push({t:'Price at Upper Bollinger', ok:true});
+  } else {
+    checklist.push({t:'Bollinger Band proximity', ok:false});
+  }
+  
+  if (Math.abs(last.c - sr.support) < atr * 0.5) {
+    buyScore += 15; reasons.push('At Support');
+    checklist.push({t:'Near support zone', ok:true});
+  } else if (Math.abs(last.c - sr.resistance) < atr * 0.5) {
+    sellScore += 15; reasons.push('At Resistance');
+    checklist.push({t:'Near resistance zone', ok:true});
+  } else {
+    checklist.push({t:'S/R proximity', ok:false});
+  }
+  
+  if (['Hammer','BullishEngulfing','StrongBull'].includes(pattern)) {
+    buyScore += 15; reasons.push(pattern);
+    checklist.push({t:'Bullish candle pattern', ok:true});
+  } else if (['ShootingStar','BearishEngulfing','StrongBear'].includes(pattern)) {
+    sellScore += 15; reasons.push(pattern);
+    checklist.push({t:'Bearish candle pattern', ok:true});
+  } else {
+    checklist.push({t:'Reversal candle pattern', ok:false});
+  }
+  
+  if (structure === 'Bullish') buyScore += 10;
+  else if (structure === 'Bearish') sellScore += 10;
+  
+  if (adx < 15 || structure === 'Ranging') {
+    buyScore = Math.max(0, buyScore - 30);
+    sellScore = Math.max(0, sellScore - 30);
+    reasons.push('Choppy/Weak Market');
+  }
+  
+  const maxScore = Math.max(buyScore, sellScore);
+  const calibratedConf = Math.min(99, Math.round(maxScore * 0.95));
+  
+  let signal = 'WAIT', signalClass = 'wait', emoji = '⏳';
+  let sub = 'No confirmed setup. Waiting for 85%+ alignment.';
+  let setupType = 'none';
+  
+  if (maxScore >= 85) {
+    if (buyScore > sellScore) {
+      signal = 'BUY'; signalClass = 'buy'; emoji = '🟢';
+      sub = 'CONFIRMED SNIPER SETUP: ' + reasons.slice(0,3).join(' + ');
+      setupType = 'confirmed';
+    } else {
+      signal = 'SELL'; signalClass = 'sell'; emoji = '🔴';
+      sub = 'CONFIRMED SNIPER SETUP: ' + reasons.slice(0,3).join(' + ');
+      setupType = 'confirmed';
+    }
+  } else if (maxScore >= 60) {
+    setupType = 'preliminary';
+    sub = 'Preliminary setup (' + calibratedConf + '%). Needs 85%+ for confirmation.';
+  }
+  
+  const backtest = walkForwardBacktest(candles, atr);
+  
+  return {
+    signal, signalClass, emoji, sub, setupType,
+    confidence: calibratedConf,
+    rsi: rsi.toFixed(1), stoch: stoch.toFixed(1), adx: adx.toFixed(1),
+    atr: atr.toFixed(5), macd: macd.toFixed(5), pattern, structure,
+    ema9: ema9.toFixed(5), ema50: ema50.toFixed(5),
+    bbUpper: bb.upper.toFixed(5), bbLower: bb.lower.toFixed(5),
+    checklist, reasons,
+    backtest,
+    isLive: market.status === 'live'
+  };
+}
+
+function walkForwardBacktest(candles, atr) {
+  const closes = candles.map(c=>c.c);
+  let wins = 0, losses = 0, total = 0, equity = 100, peak = 100, maxDD = 0;
+  
+  for (let i = 50; i < candles.length - 5; i++) {
+    const slice = closes.slice(0, i);
+    const ema9 = calcEMA(slice, 9);
+    const ema50 = calcEMA(slice, 50);
+    const c = candles[i].c;
+    const next5 = candles[i+5].c;
+    
+    if (c > ema9 && ema9 > ema50) {
+      total++;
+      if (next5 > c + atr * 0.3) { wins++; equity *= 1.01; }
+      else { losses++; equity *= 0.99; }
+    } else if (c < ema9 && ema9 < ema50) {
+      total++;
+      if (next5 < c - atr * 0.3) { wins++; equity *= 1.01; }
+      else { losses++; equity *= 0.99; }
+    }
+    if (equity > peak) peak = equity;
+    const dd = ((peak - equity) / peak) * 100;
+    if (dd > maxDD) maxDD = dd;
+  }
+  
+  return {
+    total, wins, losses,
+    winRate: total > 0 ? Math.round((wins/total)*100) : 0,
+    maxDD: maxDD.toFixed(2)
+  };
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelector(`.tab[data-tab="${tabName}"]`).classList.add('active');
+  document.getElementById(tabName+'Panel').classList.add('active');
+}
+
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => switchTab(t.dataset.tab));
+});
+
+function renderMarketList() {
+  const search = document.getElementById('marketSearch').value.toLowerCase();
+  const cat = state.currentCategory;
+  const list = document.getElementById('marketList');
+  
+  let items = [];
+  if (cat === 'favorites') {
+    items = state.favorites.map(f => {
+      for (const c in MARKETS) {
+        const found = MARKETS[c].find(m=>m.sym===f);
+        if (found) return found;
+      }
+      return null;
+    }).filter(Boolean);
+  } else {
+    items = MARKETS[cat] || [];
+  }
+  
+  if (search) {
+    items = items.filter(m => m.sym.toLowerCase().includes(search) || m.name.toLowerCase().includes(search));
+  }
+  
+  if (items.length === 0) {
+    list.innerHTML = '<div class="empty" style="grid-column:1/-1">No markets found.</div>';
+    return;
+  }
+  
+  list.innerHTML = items.map(m => {
+    const isFav = state.favorites.includes(m.sym);
+    const isSelected = state.selectedMarket && state.selectedMarket.sym === m.sym;
+    const statusClass = m.status === 'live' ? 'status-live' : 'status-sim';
+    return `<div class="market-item ${isSelected?'selected':''}" data-sym="${m.sym}">
+      <div class="sym">${m.sym.replace('_',' ')}</div>
+      <div class="name">${m.name}</div>
+      <div class="status ${statusClass}"></div>
+      <div class="fav-star ${isFav?'active':''}" data-fav="${m.sym}">★</div>
+    </div>`;
+  }).join('');
+  
+  list.querySelectorAll('.market-item').forEach(el => {
+    el.addEventListener('click', (e) => {
+      if (e.target.classList.contains('fav-star')) {
+        toggleFav(e.target.dataset.fav);
+        return;
+      }
+      const sym = el.dataset.sym;
+      let market = null;
+      for (const c in MARKETS) {
+        const found = MARKETS[c].find(m=>m.sym===sym);
+        if (found) { market = found; break; }
+      }
+      if (market) selectMarket(market);
+    });
+  });
+}
+
+function toggleFav(sym) {
+  const idx = state.favorites.indexOf(sym);
+  if (idx >= 0) state.favorites.splice(idx,1);
+  else state.favorites.push(sym);
+  localStorage.setItem('v11_favs', JSON.stringify(state.favorites));
+  renderMarketList();
+}
+
+function selectMarket(market) {
+  state.selectedMarket = market;
+  const badge = document.getElementById('manualDataBadge');
+  if (market.status === 'live') {
+    badge.className = 'data-badge live';
+    badge.textContent = '🟢 LIVE - ' + Providers[market.provider].name;
+  } else {
+    badge.className = 'data-badge sim';
+    badge.textContent = '🔶 SIMULATED - ' + Providers[market.provider].name;
+  }
+  renderMarketList();
+}
+
+document.getElementById('marketSearch').addEventListener('input', renderMarketList);
+document.querySelectorAll('.cat-tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.cat-tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    state.currentCategory = t.dataset.cat;
+    renderMarketList();
+  });
+});
+
+document.getElementById('manualGenerateBtn').addEventListener('click', async () => {
+  if (!state.selectedMarket) {
+    showToast('⚠️ Select a market first');
+    return;
+  }
+  
+  const now = Date.now();
+  const m = state.selectedMarket;
+  if (state.cooldowns[m.sym] && (now - state.cooldowns[m.sym]) < COOLDOWN_MS) {
+    const rem = Math.ceil((COOLDOWN_MS - (now - state.cooldowns[m.sym]))/1000);
+    showToast('⏳ Cooldown: ' + rem + 's');
+    return;
+  }
+  
+  const btn = document.getElementById('manualGenerateBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ ANALYZING...';
+  const tf = document.getElementById('tfSelect').value;
+  
+  try {
+    const candles = await fetchCandles(m, tf);
+    const result = analyzeMarket(candles, m, tf);
+    state.cooldowns[m.sym] = Date.now();
+    displaySignal(result, m, tf);
+    saveSignal(result, m, tf);
+    showToast('✓ Signal generated for ' + m.sym);
+  } catch (err) {
+    console.error(err);
+    showToast('❌ Data fetch failed: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '⚡ GENERATE MANUAL SIGNAL';
+  }
+});
+
+function displaySignal(result, market, tf) {
+  document.getElementById('noSignalMsg').style.display = 'none';
+  document.getElementById('signalCard').style.display = 'block';
+  
+  document.getElementById('sigSymbol').textContent = market.sym.replace('_',' ');
+  document.getElementById('sigMeta').textContent = market.name + ' • ' + tf.toUpperCase() + ' • ' + (result.isLive?'LIVE':'SIMULATED');
+  
+  const db = document.getElementById('sigDataBadge');
+  db.className = 'data-badge ' + (result.isLive?'live':'sim');
+  db.textContent = result.isLive ? '🟢 LIVE' : '🔶 SIMULATED';
+  
+  const vBox = document.getElementById('verdictBox');
+  vBox.className = 'verdict ' + result.signalClass;
+  document.getElementById('verdictEmoji').textContent = result.emoji;
+  document.getElementById('verdictAction').textContent = result.signal === 'WAIT' ? 'WAIT' : 'SNIPER ' + result.signal;
+  document.getElementById('verdictSub').textContent = result.sub;
+  
+  document.getElementById('confidenceText').textContent = result.confidence + '%';
+  document.getElementById('confidenceFill').style.width = result.confidence + '%';
+  
+  const mtfGrid = document.getElementById('mtfGrid');
+  const tfs = ['1m','5m','15m','1h'];
+  mtfGrid.innerHTML = tfs.map(t => `<div class="mtf-item"><div class="tf">${t.toUpperCase()}</div><div class="dir" style="color:#666">...</div></div>`).join('');
+  
+  tfs.forEach(async (t, idx) => {
+    try {
+      const c = await fetchCandles(market, t);
+      const closes = c.map(x=>x.c);
+      const e9 = calcEMA(closes, 9);
+      const e50 = calcEMA(closes, 50);
+      const last = closes[closes.length-1];
+      let dir = 'NEUTRAL', color = '#ffd700';
+      if (last > e9 && e9 > e50) { dir = '▲ BULL'; color = '#00ff88'; }
+      else if (last < e9 && e9 < e50) { dir = '▼ BEAR'; color = '#ff3355'; }
+      const el = mtfGrid.children[idx];
+      if (el) el.querySelector('.dir').innerHTML = `<span style="color:${color}">${dir}</span>`;
+    } catch(e) {}
+  });
+  
+  document.getElementById('indicatorsGrid').innerHTML = `
+    <div class="ind"><div class="il">RSI</div><div class="iv ${result.rsi<40?'green':result.rsi>60?'red':'gold'}">${result.rsi}</div></div>
+    <div class="ind"><div class="il">Stoch</div><div class="iv gold">${result.stoch}</div></div>
+    <div class="ind"><div class="il">ADX</div><div class="iv ${result.adx>25?'green':'red'}">${result.adx}</div></div>
+    <div class="ind"><div class="il">ATR</div><div class="iv gold">${result.atr}</div></div>
+    <div class="ind"><div class="il">MACD</div><div class="iv ${result.macd>0?'green':'red'}">${parseFloat(result.macd).toFixed(4)}</div></div>
+    <div class="ind"><div class="il">Pattern</div><div class="iv purple">${result.pattern}</div></div>
+    <div class="ind"><div class="il">Structure</div><div class="iv ${result.structure==='Bullish'?'green':result.structure==='Bearish'?'red':'gold'}">${result.structure}</div></div>
+    <div class="ind"><div class="il">EMA 9</div><div class="iv cyan">${result.ema9}</div></div>
+    <div class="ind"><div class="il">EMA 50</div><div class="iv cyan">${result.ema50}</div></div>
+  `;
+  
+  const cb = document.getElementById('checklistBox');
+  const ci = document.getElementById('checklistItems');
+  if (result.checklist.length > 0) {
+    cb.style.display = 'block';
+    ci.innerHTML = result.checklist.map(c => `<li class="${c.ok?'':'no'}">${c.t}</li>`).join('');
+  } else {
+    cb.style.display = 'none';
+  }
+  
+  switchTab('signal');
+  
+  if (result.confidence >= 85 && result.signal !== 'WAIT') {
+    document.getElementById('signalCard').classList.add('alert-flash');
+    playAlert();
+    setTimeout(()=>document.getElementById('signalCard').classList.remove('alert-flash'), 3000);
+  }
+}
+
+function playAlert() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    osc.connect(ctx.destination);
+    osc.frequency.value = 880;
+    osc.start();
+    setTimeout(()=>osc.stop(), 150);
+  } catch(e) {}
+}
+
+function saveSignal(result, market, tf) {
+  state.history.unshift({
+    sym: market.sym, name: market.name, tf, signal: result.signal,
+    confidence: result.confidence, time: new Date().toLocaleTimeString(),
+    isLive: result.isLive, winRate: result.backtest.winRate,
+    maxDD: result.backtest.maxDD, sampleSize: result.backtest.total
+  });
+  if (state.history.length > 100) state.history.pop();
+  localStorage.setItem('v11_history', JSON.stringify(state.history));
+  renderHistory();
+  updateAnalytics();
+}
+
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  if (state.history.length === 0) {
+    list.innerHTML = '<div class="empty">No signals yet.</div>';
+    return;
+  }
+  list.innerHTML = state.history.slice(0,30).map(h => {
+    const cls = h.signal === 'BUY' ? 'buy' : (h.signal === 'SELL' ? 'sell' : '');
+    const badge = h.isLive ? '<span style="color:#00ff88;font-size:8px">●</span>' : '<span style="color:#ff8c00;font-size:8px">●</span>';
+    return `<div class="history-item ${cls}">
+      <span class="pair">${badge} ${h.sym.replace('_',' ')} (${h.tf})</span>
+      <span style="font-weight:700;color:${h.signal==='BUY'?'#00ff88':h.signal==='SELL'?'#ff3355':'#ffd700'}">${h.signal} ${h.confidence}%</span>
+      <span class="time">${h.time}</span>
+    </div>`;
+  }).join('');
+}
+
+function updateAnalytics() {
+  const valid = state.history.filter(h => h.signal !== 'WAIT');
+  document.getElementById('perfTotal').textContent = valid.length;
+  
+  if (valid.length > 0) {
+    const avgWR = Math.round(valid.reduce((s,h)=>s+(h.winRate||0),0) / valid.length);
+    const avgDD = (valid.reduce((s,h)=>s+parseFloat(h.maxDD||0),0) / valid.length).toFixed(2);
+    const avgSample = Math.round(valid.reduce((s,h)=>s+(h.sampleSize||0),0) / valid.length);
+    document.getElementById('perfWin').textContent = avgWR + '%';
+    document.getElementById('perfDD').textContent = avgDD + '%';
+    document.getElementById('perfSample').textContent = avgSample;
+  }
+  
+  const session = getCurrentSession();
+  document.querySelectorAll('.session').forEach(s => {
+    s.classList.toggle('active', s.dataset.session === session);
+  });
+}
+
+document.getElementById('startScannerBtn').addEventListener('click', () => {
+  if (state.scannerRunning) return;
+  state.scannerRunning = true;
+  document.getElementById('startScannerBtn').disabled = true;
+  document.getElementById('stopScannerBtn').disabled = false;
+  document.getElementById('scannerDot').classList.add('active');
+  document.getElementById('scannerStatus').textContent = 'Running';
+  showToast('▶ Scanner started - All markets');
+  runScannerCycle();
+  state.scannerInterval = setInterval(runScannerCycle, 60000);
+});
+
+document.getElementById('stopScannerBtn').addEventListener('click', () => {
+  state.scannerRunning = false;
+  clearInterval(state.scannerInterval);
+  document.getElementById('startScannerBtn').disabled = false;
+  document.getElementById('stopScannerBtn').disabled = true;
+  document.getElementById('scannerDot').classList.remove('active');
+  document.getElementById('scannerStatus').textContent = 'Stopped';
+  showToast('⏹ Scanner stopped');
+});
+
+async function runScannerCycle() {
+  const allMarkets = [...MARKETS.crypto.slice(0,5), ...MARKETS.otc.slice(0,5), ...MARKETS.forex.slice(0,3)];
+  const tf = '5m';
+  
+  for (const m of allMarkets) {
+    if (!state.scannerRunning) break;
+    const now = Date.now();
+    if (state.cooldowns[m.sym] && (now - state.cooldowns[m.sym]) < COOLDOWN_MS) continue;
+    
+    try {
+      const candles = await fetchCandles(m, tf);
+      const result = analyzeMarket(candles, m, tf);
+      state.cooldowns[m.sym] = now;
+      state.scannerResults[m.sym] = { market: m, result, tf, time: new Date().toLocaleTimeString() };
+      state.scanCount++;
+      if (result.setupType === 'confirmed') state.confirmedCount++;
+      
+      if (result.confidence >= 85 && result.signal !== 'WAIT') {
+        saveSignal(result, m, tf);
+        showToast('🎯 ' + m.sym + ': ' + result.signal + ' ' + result.confidence + '%');
+      }
+    } catch (err) {
+      console.warn('Scanner error for', m.sym, err.message);
+    }
+    
+    await new Promise(r => setTimeout(r, 200));
+  }
+  
+  renderScannerResults();
+  document.getElementById('lastScanTime').textContent = new Date().toLocaleTimeString();
+  document.getElementById('scannerCounter').textContent = state.confirmedCount + ' confirmed';
+}
+
+function renderScannerResults() {
+  const list = document.getElementById('scannerList');
+  const entries = Object.values(state.scannerResults);
+  
+  if (entries.length === 0) {
+    list.innerHTML = '<div class="empty">Waiting for first scan cycle...</div>';
+    return;
+  }
+  
+  entries.sort((a,b) => {
+    if (a.result.setupType === 'confirmed' && b.result.setupType !== 'confirmed') return -1;
+    if (b.result.setupType === 'confirmed' && a.result.setupType !== 'confirmed') return 1;
+    return b.result.confidence - a.result.confidence;
+  });
+  
+  list.innerHTML = entries.map(e => {
+    const r = e.result;
+    let sigClass = 'sig-wait', sigText = 'WAIT';
+    if (r.setupType === 'confirmed') {
+      sigClass = r.signal === 'BUY' ? 'sig-buy' : 'sig-sell';
+      sigText = r.signal + ' ' + r.confidence + '%';
+    } else if (r.setupType === 'preliminary') {
+      sigClass = 'sig-prelim';
+      sigText = 'PRELIM ' + r.confidence + '%';
+    }
+    return `<div class="scan-item">
+      <div>
+        <div style="font-weight:700;font-size:12px">${e.market.sym.replace('_',' ')}</div>
+        <div style="color:#666;font-size:9px">${e.tf.toUpperCase()} • ${e.time}</div>
+      </div>
+      <div class="sig ${sigClass}">${sigText}</div>
+    </div>`;
+  }).join('');
+}
+
+renderMarketList();
+renderHistory();
